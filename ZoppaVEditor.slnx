@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="ZoppaVEditor.Tests/ZoppaVEditor.Test.vbproj" />
+  <Project Path="ZoppaVEditor/ZoppaVEditor.vbproj" />
+</Solution>
