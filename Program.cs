@@ -62,6 +62,7 @@ internal sealed class Editor
 
     public void Run()
     {
+        bool previousControlC = Console.TreatControlCAsInput;
         Console.TreatControlCAsInput = true;
         try
         {
@@ -76,8 +77,9 @@ internal sealed class Editor
         }
         finally
         {
-            Console.ResetColor();
-            Console.Clear();
+            Console.TreatControlCAsInput = previousControlC;
+            Console.SetCursorPosition(Console.WindowLeft, Console.WindowTop + Console.WindowHeight - 1);
+            Console.WriteLine();
         }
     }
 
@@ -165,6 +167,9 @@ internal sealed class Editor
                 row++;
                 column = 0;
                 break;
+            case ConsoleKey.Tab:
+                lines[row] = lines[row].Insert(column++, "\t");
+                break;
             case ConsoleKey.Backspace:
                 if (column > 0)
                 {
@@ -249,7 +254,7 @@ internal sealed class Editor
                 string contents = Text();
                 var encoding = new UTF8Encoding(hasBom, true);
                 encoding.GetByteCount(contents);
-                File.WriteAllText(path, contents, encoding);
+                Save(contents, encoding);
                 savedText = contents;
                 message = "Written";
             }
@@ -264,10 +269,44 @@ internal sealed class Editor
         else if (text is not "w" and not "wq") message = "Unknown command";
     }
 
+    private void Save(string contents, Encoding encoding)
+    {
+        string destination = Path.GetFullPath(path);
+        if (File.Exists(destination))
+            destination = File.ResolveLinkTarget(destination, true)?.FullName ?? destination;
+        string temporary = Path.Combine(Path.GetDirectoryName(destination)!, Path.GetRandomFileName());
+        bool created = false;
+        try
+        {
+            var options = new FileStreamOptions { Mode = FileMode.CreateNew, Access = FileAccess.Write, Share = FileShare.None };
+            if (!OperatingSystem.IsWindows())
+                options.UnixCreateMode = UnixFileMode.UserRead | UnixFileMode.UserWrite;
+            using (var stream = new FileStream(temporary, options))
+            {
+                created = true;
+                using var writer = new StreamWriter(stream, encoding);
+                writer.Write(contents);
+            }
+            if (File.Exists(destination))
+            {
+                if (!OperatingSystem.IsWindows())
+                    File.SetUnixFileMode(temporary, File.GetUnixFileMode(destination));
+                File.Replace(temporary, destination, null);
+            }
+            else File.Move(temporary, destination);
+        }
+        finally
+        {
+            if (created && File.Exists(temporary)) File.Delete(temporary);
+        }
+    }
+
     private void Draw()
     {
         int width = Math.Max(1, Console.WindowWidth - 1);
         int height = Math.Max(1, Console.WindowHeight - 1);
+        int windowLeft = Console.WindowLeft;
+        int windowTop = Console.WindowTop;
         if (row < top) top = row;
         if (row >= top + height) top = row - height + 1;
         string current = lines[row];
@@ -281,15 +320,15 @@ internal sealed class Editor
             left = NextColumn(current, left);
         for (int i = 0; i < height; i++)
         {
-            Console.SetCursorPosition(0, i);
+            Console.SetCursorPosition(windowLeft, windowTop + i);
             string line = top + i < lines.Count ? lines[top + i] : "~";
             string visible = left < line.Length ? line[left..] : "";
             WritePadded(visible, width);
         }
-        Console.SetCursorPosition(0, height);
+        Console.SetCursorPosition(windowLeft, windowTop + height);
         string status = message.Length > 0 ? message : insertMode ? "-- INSERT --" : $"{path}{(Text() != savedText ? " [+]" : "")}";
         WritePadded(status, width);
-        Console.SetCursorPosition(Math.Min(DisplayWidth(current[left..column]), width - 1), row - top);
+        Console.SetCursorPosition(windowLeft + Math.Min(DisplayWidth(current[left..column]), width - 1), windowTop + row - top);
     }
 
     private static int ElementWidth(string element)
