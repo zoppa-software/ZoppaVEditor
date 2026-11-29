@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Usage" xml:space="preserve"><value>Usage: zv.exe [--encoding ENCODING] [file]</value></data>
+  <data name="InteractiveTerminalRequired" xml:space="preserve"><value>Run ZVI in an interactive Windows terminal.</value></data>
+  <data name="TerminalModeFailed" xml:space="preserve"><value>Could not enable terminal display mode.</value></data>
+  <data name="Loading" xml:space="preserve"><value>Loading...</value></data>
+  <data name="FilenameRequired" xml:space="preserve"><value>Enter a filename with :w FILE</value></data>
+  <data name="Saved" xml:space="preserve"><value>Saved {0}</value></data>
+  <data name="UnexpectedArgument" xml:space="preserve"><value>Unexpected argument</value></data>
+  <data name="UnsavedChanges" xml:space="preserve"><value>Unsaved changes. Use :w or :q!</value></data>
+  <data name="UnknownCommand" xml:space="preserve"><value>Unknown command: {0}</value></data>
+  <data name="CursorPosition" xml:space="preserve"><value>Ln {0}/{1}, Col {2}</value></data>
+  <data name="InsertMode" xml:space="preserve"><value>INSERT</value></data>
+  <data name="NoFilename" xml:space="preserve"><value>[No Name]</value></data>
+  <data name="ModifiedMarker" xml:space="preserve"><value> [+]</value></data>
+  <data name="StatusLine" xml:space="preserve"><value>{0}  {1}{2}</value></data>
+  <data name="HelpContent" xml:space="preserve"><value>ZVI keyboard reference
+Normal mode
+  h j k l / Arrow keys   Move the cursor
+  0 / $                  Go to the start or end of the line
+  i / a                  Insert before or after the cursor
+  Shift+I                Insert at the start of the line
+  Shift+V                Select whole lines; move with j/k or arrow keys
+                         Esc or Shift+V exits line selection
+  v                      Select characters; move with h/j/k/l or arrow keys
+                         Esc or v exits character selection
+  x                      Delete the character at the cursor
+  dd                     Delete the current line
+  yy / cc                Copy the current line to the clipboard
+  y / c                  Copy the selection to the clipboard
+  p / Shift+P            Paste clipboard text after / before the cursor
+  /text                  Search forward (press Enter)
+  n / Shift+N            Next / previous search match
+                         Matches are light green; the cursor's match character is white on green
+Insert mode
+  Enter                  Split the line
+  Backspace / Delete     Delete before / at the cursor; join lines at a boundary
+  Arrow keys             Move the cursor
+  Esc                    Return to Normal mode
+Commands (press Enter to run)
+  :NUMBER                Go to the start of the specified line
+  :0 / :$                Go to the start or end of the file
+  :u                     Open edit history mode
+                         u Undo / Ctrl+R Redo / Esc Close
+                         Insert edits are grouped by whitespace and line breaks
+  :e [++enc=ENCODING] file  Open a file (default: system encoding)
+  :w [file]              Save using the encoding selected on open
+  :wq [file]             Save and quit
+  :q                     Quit if there are no unsaved changes
+  :q!                    Discard changes and quit
+  :help                  Open this help
+  :admin                 Restart as administrator
+  :set number            Show yellow line numbers (alias: :set nu)
+  :set nonumber          Hide line numbers (alias: :set nonu)</value></data>
+  <data name="HelpFooter" xml:space="preserve"><value>Esc Close   Arrow keys Scroll</value></data>
+  <data name="AdminUnsavedChanges" xml:space="preserve"><value>Save changes with :w before running :admin.</value></data>
+  <data name="AdminAlreadyElevated" xml:space="preserve"><value>ZVI is already running as administrator.</value></data>
+  <data name="AdminRestartCancelled" xml:space="preserve"><value>Administrator restart cancelled.</value></data>
+  <data name="AdminRestartFailed" xml:space="preserve"><value>Could not restart as administrator.</value></data>
+  <data name="OpenUnsavedChanges" xml:space="preserve"><value>Save changes with :w before opening another file.</value></data>
+  <data name="SearchNotFound" xml:space="preserve"><value>Search text not found: {0}</value></data>
+  <data name="LineNumberOutOfRange" xml:space="preserve"><value>Enter a line number from 1 to {0}.</value></data>
+  <data name="NothingToUndo" xml:space="preserve"><value>Nothing to undo.</value></data>
+  <data name="NothingToRedo" xml:space="preserve"><value>Nothing to redo.</value></data>
+  <data name="HistoryMode" xml:space="preserve"><value>History: u Undo / Ctrl+R Redo / Esc Close</value></data>
+  <data name="VisualLineMode" xml:space="preserve"><value>VISUAL LINE</value></data>
+  <data name="VisualCharacterMode" xml:space="preserve"><value>VISUAL</value></data>
+  <data name="Copied" xml:space="preserve"><value>Copied to the clipboard.</value></data>
+  <data name="NothingToCopy" xml:space="preserve"><value>No text to copy.</value></data>
+  <data name="ClipboardCopyFailed" xml:space="preserve"><value>Could not copy to the clipboard.</value></data>
+  <data name="NothingToPaste" xml:space="preserve"><value>No clipboard text to paste.</value></data>
+  <data name="ClipboardPasteFailed" xml:space="preserve"><value>Could not paste from the clipboard.</value></data>
+</root>
