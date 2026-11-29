@@ -24,6 +24,8 @@ Normal mode
   0 / $                  Go to the start or end of the line
   i / a                  Insert before or after the cursor
   Shift+I                Insert at the start of the line
+  u / Ctrl+R             Undo / redo
+  o                      Open a new line below and enter insert mode
   Shift+V                Select whole lines; move with j/k or arrow keys
                          Esc or Shift+V exits line selection
   v                      Select characters; move with h/j/k/l or arrow keys
@@ -44,7 +46,6 @@ Insert mode
 Commands (press Enter to run)
   :NUMBER                Go to the start of the specified line
   :0 / :$                Go to the start or end of the file
-  :u                     Open edit history mode
                          u Undo / Ctrl+R Redo / Esc Close
                          Insert edits are grouped by whitespace and line breaks
   :e [++enc=ENCODING] file  Open a file (default: system encoding)
@@ -66,7 +67,6 @@ Commands (press Enter to run)
   <data name="LineNumberOutOfRange" xml:space="preserve"><value>Enter a line number from 1 to {0}.</value></data>
   <data name="NothingToUndo" xml:space="preserve"><value>Nothing to undo.</value></data>
   <data name="NothingToRedo" xml:space="preserve"><value>Nothing to redo.</value></data>
-  <data name="HistoryMode" xml:space="preserve"><value>History: u Undo / Ctrl+R Redo / Esc Close</value></data>
   <data name="VisualLineMode" xml:space="preserve"><value>VISUAL LINE</value></data>
   <data name="VisualCharacterMode" xml:space="preserve"><value>VISUAL</value></data>
   <data name="Copied" xml:space="preserve"><value>Copied to the clipboard.</value></data>

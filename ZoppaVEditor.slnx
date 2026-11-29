@@ -1,4 +1,8 @@
 <Solution>
+  <Folder Name="/ソリューション項目/">
+    <File Path="design_doc.md" />
+    <File Path="README.md" />
+  </Folder>
   <Project Path="ZoppaVEditor.Tests/ZoppaVEditor.Test.vbproj" />
   <Project Path="ZoppaVEditor/ZoppaVEditor.vbproj" />
 </Solution>

@@ -1,8 +1,8 @@
-# ZoppaVEditor（ZVI）設計書
+# ZoppaVEditor 設計書
 
 ## 1. 概要
 
-ZoppaVEditor は、Windows の対話型ターミナルで動作する VB.NET 製の vi 風エディタ ZVI のプロジェクトである。実行ファイルは `zv.exe`。起動時に編集するファイルと文字コードを指定できる。ファイルを指定せずに起動した場合は空のバッファを開く。
+ZoppaVEditor は、Windows の対話型ターミナルで動作する VB.NET 製の vi 風エディタである。実行ファイルは `zv.exe`。起動時に編集するファイルと文字コードを指定できる。ファイルを指定せずに起動した場合は空のバッファを開く。
 
 ## 2. 背景と目的
 
@@ -24,6 +24,7 @@ vi の基本であるモード切り替えとキー操作を、Windows 上で使
 | ノーマル | `p`、`Shift+p`（`P`） | クリップボードのテキストをカーソルの直後／直前に貼り付ける |
 | ノーマル | `i`、`a` | カーソル位置またはその直後から挿入する |
 | ノーマル | `Shift+i`（`I`） | 現在行の先頭から挿入する。行頭に空白がある場合はその前から入力する |
+| ノーマル | `o` | 現在行の下に空行を作り、その行の先頭から挿入する。空行の追加は独立した履歴単位になる |
 | ノーマル | `Shift+v`（`V`） | 現在行を起点に行単位の選択を開始する |
 | 行選択 | `j`、`k`、上下矢印 | 起点からカーソル行までの選択範囲を変更する |
 | 行選択 | `Esc`、`Shift+v` | 選択を解除してノーマルモードに戻る |
@@ -41,8 +42,7 @@ vi の基本であるモード切り替えとキー操作を、Windows 上で使
 | コマンド | `:help` | 操作一覧を開く |
 | コマンド | `:行番号`（例 `:12`） | 指定した行の先頭へ移動する。範囲外の場合は現在位置を保持する |
 | コマンド | `:0`、`:$` | ファイルの先頭、または最終行の末尾へ移動する。最終行が空行の場合はその行の先頭へ移動する |
-| コマンド | `:u` | 編集履歴モードを開く |
-| 編集履歴 | `u`、`Ctrl+r`、`Esc` | 取り消す／やり直す／ノーマルモードに戻る |
+| ノーマル | `u`、`Ctrl+r` | 取り消す／やり直す |
 | コマンド | `:admin` | Windows の UAC で昇格を求め、管理者権限で再起動する |
 | コマンド | `:set number`、`:set nonumber` | 黄色の行番号を表示／非表示にする。短縮形は `:set nu`、`:set nonu` |
 | ヘルプ | 矢印キー、`Esc` | スクロール、またはノーマルモードに戻る |
@@ -53,14 +53,14 @@ vi の基本であるモード切り替えとキー操作を、Windows 上で使
 
 | 構成要素 | 責務 |
 | --- | --- |
-| [ZoppaVEditor.slnx](ViEditor/ZoppaVEditor.slnx) | アプリ本体とテストプロジェクトをまとめる |
-| [ZoppaVEditor.vbproj](ViEditor/ZoppaVEditor.vbproj) | .NET Framework 4.8（`net48`）のコンソールアプリ。アセンブリ名は `zv`、ルート名前空間は `ViEditor` |
-| [Program.vb](ViEditor/Program.vb) | 起動引数を処理し、Windows コンソールの設定、キー入力、画面への出力を担当する |
-| [Editor.vb](ViEditor/Editor.vb) | モード、編集バッファ、カーソル、表示範囲、選択、検索結果、編集履歴、クリップボード操作、保存先を管理する |
-| [EditorHelper.vb](ViEditor/EditorHelper.vb) | デコード失敗時の置換文字 `DecodeReplacement` を定義し、Windows シェルを使って ZVI の昇格起動を行う |
-| [UiText.vb](ViEditor/UiText.vb) | `ResourceManager` で UI カルチャに対応する表示文言を取得する |
-| [UiStrings.resx](ViEditor/UiStrings.resx)、[UiStrings.ja.resx](ViEditor/UiStrings.ja.resx) | 使用方法、操作一覧、モード名、処理状況、アプリのエラーメッセージを英語と日本語で保持する |
-| [ZoppaVEditor.Test.vbproj](ViEditor.Tests/ZoppaVEditor.Test.vbproj) | `net48` の xUnit テストプロジェクト。`ZoppaVEditor.Test.dll` を生成し、アプリ本体をプロジェクト参照する |
+| [ZoppaVEditor.slnx](ZoppaVEditor.slnx) | アプリ本体とテストプロジェクトをまとめる |
+| [ZoppaVEditor.vbproj](ZoppaVEditor/ZoppaVEditor.vbproj) | .NET Framework 4.8（`net48`）のコンソールアプリ。アセンブリ名は `zv`、ルート名前空間は `ZoppaVEditor` |
+| [Program.vb](ZoppaVEditor/Program.vb) | 起動引数を処理し、Windows コンソールの設定、キー入力、画面への出力を担当する |
+| [Editor.vb](ZoppaVEditor/Editor.vb) | モード、編集バッファ、カーソル、表示範囲、選択、検索結果、編集履歴、クリップボード操作、保存先を管理する |
+| [EditorHelper.vb](ZoppaVEditor/EditorHelper.vb) | デコード失敗時の置換文字 `DecodeReplacement` を定義し、Windows シェルを使って ZoppaVEditor の昇格起動を行う |
+| [UiText.vb](ZoppaVEditor/UiText.vb) | `ResourceManager` で UI カルチャに対応する表示文言を取得する |
+| [UiStrings.resx](ZoppaVEditor/UiStrings.resx)、[UiStrings.ja.resx](ZoppaVEditor/UiStrings.ja.resx) | 使用方法、操作一覧、モード名、処理状況、アプリのエラーメッセージを英語と日本語で保持する |
+| [ZoppaVEditor.Test.vbproj](ZoppaVEditor.Tests/ZoppaVEditor.Test.vbproj) | `net48` の xUnit テストプロジェクト。`ZoppaVEditor.Test.dll` を生成し、アプリ本体をプロジェクト参照する |
 
 両プロジェクトで `Option Strict On` を使用する。アプリは `InternalsVisibleTo` でテストアセンブリにアクセスを許可し、実機のクリップボードに依存せず編集ロジックを検証できるようにする。
 
@@ -73,6 +73,26 @@ vi の基本であるモード切り替えとキー操作を、Windows 上で使
 
 ノーマルモードのステータス行には、カーソルの現在行、総行数、本文の先頭からの表示列を表示する。行・列は 1 始まりで、列は行番号欄や横スクロールに影響されない。日本語の表示例は `2/3 行 3 列`。挿入・選択モードではモード名、編集履歴モードでは操作キーを表示する。コマンド・検索の入力中は入力内容を、操作結果やエラーがある場合はそのメッセージを表示する。
 
+### 起動・入力・描画の流れ
+
+```mermaid
+flowchart TD
+    Main["Program.Main · 引数解析と端末チェック"]
+    Run["Program.Run · VT 出力と代替画面を有効化"]
+    Load["Editor の生成 · 既存ファイルは LoadAsync で読み込み"]
+    Draw["Editor.Render · 端末サイズに応じた描画"]
+    Key["Console.ReadKey · サロゲートペアを結合"]
+    Edit["Editor.HandleKey · モードに応じて処理"]
+    Restore["Finally · 画面と端末設定を復元"]
+    Main --> Run --> Load --> Draw --> Key --> Edit
+    Edit -->|"Running = True"| Draw
+    Edit -->|"Running = False"| Restore
+```
+
+`Program.Main` はヘルプと引数エラーを端末チェックより先に処理する。終了コードは正常終了・ヘルプが 0、端末の初期化失敗や捕捉した入出力エラーが 1、引数エラーが 2。編集中は STA スレッドでキーを読み、`ConsoleKeyInfo` と入力テキストを `Editor.HandleKey` に渡す。画面を描画するのは端末の幅と高さがともに 2 以上の場合。
+
+`EditorMode` は `Normal`、`Insert`、`Command`、`Search`、`Help`、`VisualLine`、`VisualCharacter` の 7 種類。`Esc` はノーマルモードへ戻る。挿入モードから戻る際は、カーソルを同じ行の直前のコードポイントへ移し、入力の履歴単位を閉じる。
+
 ### 4.1 データ構造
 
 編集セッションの状態は `Editor` のフィールドに保持する。
@@ -82,7 +102,7 @@ vi の基本であるモード切り替えとキー操作を、Windows 上で使
 | `lines` | `List(Of Byte())` | 編集バッファ。１要素が１行分の UTF-8 バイト配列で、行区切りとファイル先頭の BOM は別に扱う。 |
 | `row`、`column` | `Integer` | カーソルの行インデックスと、その行内の UTF-16 オフセット。どちらも 0 始まり。 |
 | `top`、`left` | `Integer` | 表示領域の先頭行と、行頭から数えた横スクロール量。横方向は端末の表示セル数で数える。 |
-| `mode` | `EditorMode` | `Normal`、`Insert`、`Command`、`Search`、`Help`、`History`、`VisualLine`、`VisualCharacter` のいずれか。初期値は `Normal`。 |
+| `mode` | `EditorMode` | `Normal`、`Insert`、`Command`、`Search`、`Help`、`VisualLine`、`VisualCharacter` のいずれか。初期値は `Normal`。 |
 | `selectionAnchorRow`、`selectionAnchorColumn` | `Integer` | 選択を開始した行のインデックスと、文字選択を開始した位置の UTF-16 オフセット。いずれも 0 始まり。 |
 | `pendingOperator` | `Char` | `dd`、`yy`、`cc` の１打目。次のキーを処理するときに消費する。 |
 | `helpTop`、`helpLeft` | `Integer` | ヘルプ画面の先頭行と横スクロール量（表示セル数）。 |
@@ -164,6 +184,8 @@ flowchart TD
 
 保存エラーは最下行に表示し、編集内容を保持する。`:wq` は保存に失敗すると終了しない。起動時にファイルを読み込めない場合や端末を初期化できない場合は、標準エラー出力に理由を表示して終了する。
 
+指定ファイルが存在せず `FileNotFoundException` が発生した場合は、そのパスを保存先にした空のバッファを開く。`:e` でファイルが切り替わると、カーソル、検索、編集履歴を初期化する。行番号の表示設定はセッション内で引き継ぐ。
+
 ### 4.3 ヘルプと表示言語
 
 `:help` はヘルプモードへ遷移し、編集バッファとは別の表示範囲を使う。上下左右の矢印キーでヘルプをスクロールし、`Esc` で元の文書とカーソル位置に戻る。起動引数 `--help` と `-h` は同じ操作一覧を標準出力へ表示し、編集画面を開かずに終了する。
@@ -214,7 +236,7 @@ NUL             = %x0000
 
 挿入モードの履歴は、空白文字（半角・全角スペース、タブなど）と改行を挿入・削除したところで区切る。区切り文字の編集までを同じ単位に含め、その次の編集から新しい単位にする。`Esc` で挿入モードを終了したときも単位を閉じる。ノーマルモードの `x` と `dd` は１回ずつ記録する。
 
-`:u` を実行すると、本文を維持したまま編集履歴モードに入り、最下行に操作キーを表示する。このモードでは `u` で直前の編集を取り消し、`Ctrl+r` でやり直す。履歴から本文とカーソル位置を復元し、編集履歴モードに留まる。`Esc` でノーマルモードに戻る。
+ノーマルモードの `u` は直前の編集を取り消し、`Ctrl+r` は取り消した編集をやり直す。履歴から本文とカーソル位置を復元する。
 
 取り消した後に新しく編集すると、やり直し履歴を破棄する。保存時は現在のリビジョンを記録し、その状態に戻ると未保存の印を解除する。ファイルを開き直すと履歴を初期化する。
 
@@ -243,18 +265,19 @@ NUL             = %x0000
 
 ## 6. ビルドと検証
 
-リポジトリのルートで実行する。
+Windows で .NET Framework 4.8 Developer Pack と、`.slnx` を扱える .NET SDK（例として .NET 10 SDK）を用意し、リポジトリのルートで実行する。
 
 ```powershell
-dotnet build .\ViEditor\ZoppaVEditor.vbproj -c Release
-dotnet test .\ViEditor.Tests\ZoppaVEditor.Test.vbproj -c Release
-.\ViEditor\bin\Release\net48\zv.exe memo.txt
-.\ViEditor\bin\Release\net48\zv.exe --help
+dotnet restore .\ZoppaVEditor.slnx
+dotnet build .\ZoppaVEditor.slnx -c Release
+dotnet test .\ZoppaVEditor.Tests\ZoppaVEditor.Test.vbproj -c Release
+.\ZoppaVEditor\bin\Release\net48\zv.exe memo.txt
+.\ZoppaVEditor\bin\Release\net48\zv.exe --help
 ```
 
-Release のアプリは `ViEditor/bin/Release/net48/` に出力する。配布時は `zv.exe`、`zv.exe.config`、`ja/zv.resources.dll` の相対配置を維持する。`ja` ディレクトリは日本語表示に必要となる。
+Release のアプリは `ZoppaVEditor/bin/Release/net48/` に出力する。配布時は `zv.exe`、`zv.exe.config`、`ja/zv.resources.dll` の相対配置を維持する。`ja` ディレクトリは日本語表示に必要となる。
 
-.NET Framework 4.8 を対象とした Release ビルドに成功し、xUnit テスト 56 件がすべて合格した。主な確認項目は次のとおり。
+テストは [EditorTests.vb](ZoppaVEditor.Tests/EditorTests.vb) にあり、xUnit で実行する。以下はテストソースで確認できる主な検証項目。今回の設計書更新ではビルド、テスト、カバレッジ計測は未実施。
 
 - 別スレッドでのファイル読み込みと、不正な UTF-8 の `□` への置換。
 - Shift_JIS とシステム既定エンコードでの読み込みと保存、変換できない文字がある場合の保存先の保護。
@@ -272,12 +295,12 @@ Release のアプリは `ViEditor/bin/Release/net48/` に出力する。配布�
 ### 6.1 コードカバレッジ
 
 ```powershell
-dotnet test .\ViEditor.Tests\ZoppaVEditor.Test.vbproj -c Release --settings .\ViEditor.Tests\coverage.runsettings
+dotnet test .\ZoppaVEditor.Tests\ZoppaVEditor.Test.vbproj -c Release --settings .\ZoppaVEditor.Tests\coverage.runsettings
 ```
 
-[coverage.runsettings](ViEditor.Tests/coverage.runsettings) は、既存のテスト SDK に含まれるコードカバレッジコレクターを有効にし、`zv.exe` のみを計測する。Cobertura 形式の `*.cobertura.xml` は `ViEditor.Tests/TestResults/` に出力される。行カバレッジと分岐カバレッジを確認できる。
+[coverage.runsettings](ZoppaVEditor.Tests/coverage.runsettings) は、既存のテスト SDK に含まれるコードカバレッジコレクターを有効にし、`zv.exe` のみを計測する。Cobertura 形式の `*.cobertura.xml` は `ZoppaVEditor.Tests/TestResults/` に出力される。行カバレッジと分岐カバレッジを確認できる。
 
-今回の Release 計測では、行カバレッジは 78.1%（547/700）、分岐カバレッジは 75.3%（444/590）だった。
+計測値は実行時点のソースとテストに依存するため、上記コマンドで生成されたレポートを参照する。
 
 ## 7. 制約と未確認事項
 

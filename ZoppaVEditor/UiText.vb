@@ -58,8 +58,6 @@ Friend Enum TextKey
     NothingToUndo
     ' Redo対象なしメッセージ
     NothingToRedo
-    ' 履歴選択モード表示
-    HistoryMode
     ' 行単位のビジュアル選択モード表示
     VisualLineMode
     ' 文字単位のビジュアル選択モード表示

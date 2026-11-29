@@ -23,6 +23,8 @@
   h j k l / 矢印キー   カーソルを移動
   0 / $                行頭・行末に移動
   i / a                カーソル位置・直後から入力
+  u / Ctrl+R           取り消し / やり直し
+  o                    現在行の下に空行を作って挿入モードに入る
   Shift+I              行頭から入力
   Shift+V              行単位で選択。j/k または矢印キーで範囲を変更
                        Esc または Shift+V で行選択を解除
@@ -44,7 +46,6 @@
 コマンド（Enter で実行）
   :行番号              指定した行の先頭へ移動
   :0 / :$              ファイルの先頭・末尾へ移動
-  :u                   編集履歴モードを開く
                        u 取り消し / Ctrl+R やり直し / Esc 閉じる
                        挿入モードの履歴は空白と改行で区切る
   :e [++enc=エンコード] ファイル名  読み込み（既定はシステムのエンコード）
@@ -66,7 +67,6 @@
   <data name="LineNumberOutOfRange" xml:space="preserve"><value>行番号は 1 から {0} の範囲で指定してください。</value></data>
   <data name="NothingToUndo" xml:space="preserve"><value>取り消せる編集がありません。</value></data>
   <data name="NothingToRedo" xml:space="preserve"><value>やり直せる編集がありません。</value></data>
-  <data name="HistoryMode" xml:space="preserve"><value>履歴  u 取り消し / Ctrl+R やり直し / Esc 閉じる</value></data>
   <data name="VisualLineMode" xml:space="preserve"><value>行選択</value></data>
   <data name="VisualCharacterMode" xml:space="preserve"><value>文字選択</value></data>
   <data name="Copied" xml:space="preserve"><value>クリップボードにコピーしました。</value></data>

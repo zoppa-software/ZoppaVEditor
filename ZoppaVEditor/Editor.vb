@@ -12,7 +12,6 @@ Public Class Editor
         Command
         Search
         Help
-        History
         VisualLine
         VisualCharacter
     End Enum
@@ -126,12 +125,6 @@ Public Class Editor
                 insertGroupOpen = False
             End If
             mode = EditorMode.Normal
-        ElseIf mode = EditorMode.History Then
-            If key.KeyChar = "u"c Then
-                RestoreEdit(undoHistory, redoHistory, TextKey.NothingToUndo)
-            ElseIf key.Key = ConsoleKey.R AndAlso key.Modifiers = ConsoleModifiers.Control Then
-                RestoreEdit(redoHistory, undoHistory, TextKey.NothingToRedo)
-            End If
         ElseIf mode = EditorMode.Help Then
             Select Case key.Key
                 Case ConsoleKey.UpArrow
@@ -162,6 +155,9 @@ Public Class Editor
                 Case Else
                     If inputText IsNot Nothing Then command &= inputText
             End Select
+        ElseIf mode = EditorMode.Normal AndAlso key.Key = ConsoleKey.R AndAlso
+               key.Modifiers = ConsoleModifiers.Control Then
+            RestoreEdit(redoHistory, undoHistory, TextKey.NothingToRedo)
         ElseIf key.Key >= ConsoleKey.LeftArrow AndAlso key.Key <= ConsoleKey.DownArrow Then
             MoveCursor(key.Key)
         ElseIf mode = EditorMode.VisualLine OrElse mode = EditorMode.VisualCharacter Then
@@ -204,6 +200,14 @@ Public Class Editor
                 Case "I"c
                     column = 0
                     mode = EditorMode.Insert
+                Case "u"c
+                    RestoreEdit(undoHistory, redoHistory, TextKey.NothingToUndo)
+                Case "o"c
+                    BeginChange()
+                    lines.Insert(row + 1, Array.Empty(Of Byte)())
+                    row += 1
+                    column = 0
+                    mode = EditorMode.Insert
                 Case "V"c
                     selectionAnchorRow = row
                     mode = EditorMode.VisualLine
@@ -239,7 +243,7 @@ Public Class Editor
                     command = ""
             End Select
         End If
-        If mode = EditorMode.Normal OrElse mode = EditorMode.History OrElse
+        If mode = EditorMode.Normal OrElse
            mode = EditorMode.VisualLine OrElse mode = EditorMode.VisualCharacter Then
             Dim line = GetLine(row)
             column = Math.Min(column, PreviousColumn(line, line.Length))
@@ -535,12 +539,6 @@ Public Class Editor
         End If
 
         Select Case parts(0)
-            Case "u"
-                If parts.Length = 1 Then
-                    mode = EditorMode.History
-                Else
-                    message = GetText(TextKey.UnexpectedArgument)
-                End If
             Case "e"
                 OpenFile(If(parts.Length = 2, parts(1).TrimStart(), String.Empty))
             Case "set"
@@ -723,8 +721,6 @@ Public Class Editor
             Select Case mode
                 Case EditorMode.Insert
                     statusLabel = GetText(TextKey.InsertMode)
-                Case EditorMode.History
-                    statusLabel = GetText(TextKey.HistoryMode)
                 Case EditorMode.VisualLine
                     statusLabel = GetText(TextKey.VisualLineMode)
                 Case EditorMode.VisualCharacter

@@ -112,7 +112,6 @@ Public Class EditorTests
         TypeText(editor, "second ")
         Press(editor, ConsoleKey.Escape)
 
-        RunCommand(editor, "u")
         Assert.Contains(escape & "2;1Hsecond before", editor.Render(80, 5))
         Press(editor, "u"c)
         Dim afterFirstUndo = editor.Render(80, 5)
@@ -139,13 +138,11 @@ Public Class EditorTests
         TypeText(editor, "first" & separator & "second")
         Press(editor, ConsoleKey.Escape)
 
-        RunCommand(editor, "u")
         Press(editor, "u"c)
         Press(editor, ConsoleKey.Escape)
         RunCommand(editor, "w")
         Assert.Equal("first" & separator, File.ReadAllText(filePath))
 
-        RunCommand(editor, "u")
         PressRedo(editor)
         Press(editor, ConsoleKey.Escape)
         RunCommand(editor, "wq")
@@ -163,7 +160,6 @@ Public Class EditorTests
             Press(editor, ConsoleKey.Backspace)
         Next
         Press(editor, ConsoleKey.Escape)
-        RunCommand(editor, "u")
         Assert.Contains(escape & "1;1Hacd" & escape & "K", editor.Render(80, 5))
 
         Press(editor, "u"c)
@@ -181,13 +177,11 @@ Public Class EditorTests
         Press(editor, "x"c)
         RunCommand(editor, "w")
 
-        RunCommand(editor, "u")
         Press(editor, "u"c)
         Press(editor, ConsoleKey.Escape)
         RunCommand(editor, "q")
         Assert.True(editor.Running)
 
-        RunCommand(editor, "u")
         PressRedo(editor)
         Press(editor, ConsoleKey.Escape)
         RunCommand(editor, "q")
@@ -200,13 +194,11 @@ Public Class EditorTests
         File.WriteAllText(filePath, "abc", Encoding.UTF8)
         Dim editor As New Editor(filePath, "utf-8")
         Press(editor, "x"c)
-        RunCommand(editor, "u")
         Press(editor, "u"c)
         Press(editor, ConsoleKey.Escape)
         Press(editor, "$"c)
         Press(editor, "x"c)
 
-        RunCommand(editor, "u")
         PressRedo(editor)
         Press(editor, ConsoleKey.Escape)
         RunCommand(editor, "wq")
@@ -215,31 +207,49 @@ Public Class EditorTests
     End Sub
 
     <Fact>
-    Public Sub RedoRequiresCtrlRInHistoryMode()
+    Public Sub RedoRequiresCtrlRInNormalMode()
         File.WriteAllText(filePath, "abc", Encoding.UTF8)
         Dim editor As New Editor(filePath, "utf-8")
         Dim escape = ChrW(27) & "["
         Press(editor, "x"c)
-        RunCommand(editor, "u")
-        Assert.Contains("Ctrl+R", editor.Render(80, 5))
         Press(editor, "u"c)
         Press(editor, "r"c)
         Assert.Contains(escape & "1;1Habc", editor.Render(80, 5))
 
-        Press(editor, ConsoleKey.Escape)
-        PressRedo(editor)
         RunCommand(editor, "r")
         Dim rendered = editor.Render(80, 5)
         Assert.Contains(escape & "1;1Habc", rendered)
         Assert.Contains("r" & escape & "K", rendered)
 
-        RunCommand(editor, "u")
         PressRedo(editor)
         Assert.Contains(escape & "1;1Hbc", editor.Render(80, 5))
     End Sub
 
     Private Shared Sub PressRedo(editor As Editor)
         editor.HandleKey(New ConsoleKeyInfo(ChrW(&H12), ConsoleKey.R, False, False, True))
+    End Sub
+
+    <Theory>
+    <InlineData(False)>
+    <InlineData(True)>
+    Public Sub OpenLineSupportsUndoAndRedo(atLastLine As Boolean)
+        File.WriteAllText(filePath, "first" & vbLf & "last", New UTF8Encoding(False))
+        Dim editor As New Editor(filePath, "utf-8")
+        If atLastLine Then Press(editor, "j"c)
+        Press(editor, "l"c)
+        Press(editor, "o"c)
+        TypeText(editor, "new")
+        Press(editor, ConsoleKey.Escape)
+        Press(editor, "u"c)
+        Press(editor, "u"c)
+        RunCommand(editor, "w")
+        Assert.Equal("first" & vbLf & "last", File.ReadAllText(filePath))
+
+        PressRedo(editor)
+        PressRedo(editor)
+        RunCommand(editor, "wq")
+        Dim expected = If(atLastLine, "first" & vbLf & "last" & vbLf & "new", "first" & vbLf & "new" & vbLf & "last")
+        Assert.Equal(expected, File.ReadAllText(filePath))
     End Sub
 
     <Fact>
@@ -278,7 +288,6 @@ Public Class EditorTests
         Dim escape = ChrW(27) & "["
         Press(editor, "p"c)
         Assert.Contains(escape & "4;1Hb" & escape & "K", editor.Render(80, 6))
-        RunCommand(editor, "u")
         Press(editor, "u"c)
         Assert.Contains(escape & "1;1Hab" & escape & "K", editor.Render(80, 6))
 
@@ -468,7 +477,6 @@ Public Class EditorTests
         Assert.DoesNotContain("削除", editor.Render(80, 5))
         Assert.EndsWith(escape & "2;1H" & escape & "?25h", editor.Render(80, 5))
 
-        RunCommand(editor, "u")
         Press(editor, "u"c)
         Assert.Contains("削除", editor.Render(80, 5))
         PressRedo(editor)
