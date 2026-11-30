@@ -119,24 +119,24 @@ Partial Public Class Editor
     Private column As Integer
     Private top As Integer
     Private left As Integer
-    Private ReadOnly helpScreen As New HelpView()
+    Private ReadOnly helpScreen As New HelpViewStatus()
     Private showLineNumbers As Boolean
     Private pendingOperator As Char
     Private ReadOnly clipboardHandler As ClipboardOperations
-    Private ReadOnly visualSelection As VisualSelectionState
-    Private ReadOnly normalState As EditorNormal
-    Private _mode As IEditorMode
+    Private ReadOnly visualSelection As VisualSelectionStatus
+    Private ReadOnly normalState As EditorNormalStatus
+    Private _mode As IEditorStatus
     Private ReadOnly Property mode As EditorMode
         Get
             Return _mode.Mode
         End Get
     End Property
 
-    Private ReadOnly commandInput As EditorCommands
-    Private ReadOnly search As EditorSearch
+    Private ReadOnly commandInput As EditorCommandStatus
+    Private ReadOnly search As EditorSearchStatus
     Private message As String = ""
     'Private ReadOnly history As EditHistory
-    Private ReadOnly editing As EditOperations
+    Private ReadOnly editing As EditOperationsStatus
     Private stopped As Boolean
 
     Public Sub New(path As String, Optional encodingName As String = Nothing)
@@ -146,12 +146,12 @@ Partial Public Class Editor
     Friend Sub New(path As String, encodingName As String, writeClipboard As Action(Of String),
                    Optional readClipboard As Func(Of String) = Nothing)
         clipboardHandler = New ClipboardOperations(Me, writeClipboard, readClipboard)
-        visualSelection = New VisualSelectionState(Me)
+        visualSelection = New VisualSelectionStatus(Me)
         ' history = New EditHistory(Me)
-        editing = New EditOperations(Me)
-        search = New EditorSearch(Me)
-        commandInput = New EditorCommands(Me)
-        normalState = New EditorNormal(Me)
+        editing = New EditOperationsStatus(Me)
+        search = New EditorSearchStatus(Me)
+        commandInput = New EditorCommandStatus(Me)
+        normalState = New EditorNormalStatus(Me)
         Me._mode = normalState
         filePath = path
         Dim codePage As Integer
@@ -278,6 +278,16 @@ Partial Public Class Editor
             column = Math.Min(column, PreviousColumn(line, line.Length))
         End If
     End Sub
+
+    Private Shared Function IsValidPromptInput(text As String) As Boolean
+        If String.IsNullOrEmpty(text) Then Return False
+
+        Try
+            Return bufferEncoding.GetByteCount(text) > 0
+        Catch ex As EncoderFallbackException
+            Return False
+        End Try
+    End Function
 
     Private Function RemoveLastInputCharacter(text As String) As String
         Dim bytes = bufferEncoding.GetBytes(text)

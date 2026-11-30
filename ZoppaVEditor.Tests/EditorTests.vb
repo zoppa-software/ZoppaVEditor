@@ -696,6 +696,24 @@ Public Class EditorTests
         Assert.EndsWith(escape & "1;1H" & escape & "?25h", rendered)
     End Sub
 
+    <Theory>
+    <InlineData(":")>
+    <InlineData("/")>
+    Public Sub InvalidPromptInputDoesNotPreventBackspace(prompt As String)
+        Dim editor As New Editor(filePath, "utf-8")
+        Dim emoji = Char.ConvertFromUtf32(&H1F600)
+        Press(editor, prompt(0))
+        TypeText(editor, "a" & emoji)
+        Dim before = editor.Render(80, 5)
+        Assert.Contains(prompt & "a" & emoji, before)
+
+        TypeText(editor, "x" & ChrW(&HD800))
+        Assert.Equal(before, editor.Render(80, 5))
+
+        Press(editor, ConsoleKey.Backspace)
+        Assert.Contains(prompt & "a" & ChrW(27) & "[K", editor.Render(80, 5))
+    End Sub
+
     Private Shared Sub RunSearch(editor As Editor, term As String)
         Press(editor, "/"c)
         TypeText(editor, term)
