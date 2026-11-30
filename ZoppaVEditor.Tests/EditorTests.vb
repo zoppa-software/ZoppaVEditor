@@ -206,6 +206,26 @@ Public Class EditorTests
         Assert.Equal("ab", File.ReadAllText(filePath))
     End Sub
 
+    <Theory>
+    <InlineData("")>
+    <InlineData("prefix ")>
+    Public Sub InvalidInsertInputPreservesBufferAndRedo(prefix As String)
+        File.WriteAllText(filePath, "abc", Encoding.UTF8)
+        Dim editor As New Editor(filePath, "utf-8")
+        Press(editor, "x"c)
+        Press(editor, "u"c)
+        Press(editor, "i"c)
+        Dim before = editor.Render(80, 5)
+
+        Assert.Throws(Of EncoderFallbackException)(Sub() TypeText(editor, prefix & ChrW(&HD800)))
+        Assert.Equal(before, editor.Render(80, 5))
+
+        Press(editor, ConsoleKey.Escape)
+        PressRedo(editor)
+        RunCommand(editor, "wq")
+        Assert.Equal("bc", File.ReadAllText(filePath))
+    End Sub
+
     <Fact>
     Public Sub RedoRequiresCtrlRInNormalMode()
         File.WriteAllText(filePath, "abc", Encoding.UTF8)
@@ -825,9 +845,9 @@ Public Class EditorTests
     End Sub
 
     <Theory>
-    <InlineData("en-US", "ZVI keyboard reference")>
-    <InlineData("ja-JP", "ZVI キー操作一覧")>
-    <InlineData("fr-FR", "ZVI keyboard reference")>
+    <InlineData("en-US", "ZV keyboard reference")>
+    <InlineData("ja-JP", "ZV キー操作一覧")>
+    <InlineData("fr-FR", "ZV keyboard reference")>
     Public Sub HelpUsesUiCultureAndReturnsToEditBuffer(culture As String, title As String)
         Dim originalCulture = CultureInfo.CurrentUICulture
         Try

@@ -12,6 +12,16 @@ Imports System.Text
 Module EditorHelper
 
     ''' <summary>
+    ''' 改行コードのバイト配列です（CRLF）。
+    ''' </summary>
+    Public ReadOnly crlfBytes As Byte() = {13, 10}
+
+    ''' <summary>
+    ''' 改行コードのバイト配列です（LF）。
+    ''' </summary>
+    Public ReadOnly lfBytes As Byte() = {10}
+
+    ''' <summary>
     ''' デコードできない文字を置換するための文字列です。
     ''' </summary>
     Public Const DecodeReplacement As String = "�"
