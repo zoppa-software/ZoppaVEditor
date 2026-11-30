@@ -185,6 +185,19 @@ Partial Public Class Editor
         Private left As Integer
 
         ''' <summary>
+        ''' 親エディターの参照です。
+        ''' </summary>
+        Private ReadOnly owner As Editor
+
+        ''' <summary>
+        ''' 通常モード状態の表示ヘルパーを初期化します。
+        ''' </summary>
+        ''' <param name="owner">親エディター。</param>
+        Public Sub New(owner As Editor)
+            Me.owner = owner
+        End Sub
+
+        ''' <summary>
         ''' 現在の入力モードを取得します。
         ''' </summary>
         Public ReadOnly Property Mode As EditorMode Implements IEditorStatus.Mode
@@ -243,6 +256,8 @@ Partial Public Class Editor
         ''' <param name="key">処理対象のキー。</param>
         Public Sub HandleKey(key As ConsoleKey)
             Select Case key
+                Case ConsoleKey.Escape
+                    owner._mode = owner.normalState
                 Case ConsoleKey.UpArrow
                     top = Math.Max(0, top - 1)
                 Case ConsoleKey.DownArrow
@@ -468,6 +483,10 @@ Partial Public Class Editor
         ''' <param name="inputText">入力された文字列。</param>
         Public Sub HandleKey(key As ConsoleKey, inputText As String)
             Select Case key
+                Case ConsoleKey.Escape
+                    ' 挿入モードを終了してノーマルモードへ戻す
+                    EndInsert()
+
                 Case ConsoleKey.Enter
                     ' 現在位置で行を分割して次の行へ移動
                     Dim line = owner.GetLine(owner.row)
@@ -769,27 +788,32 @@ Partial Public Class Editor
             owner._mode = Me
         End Sub
 
-        Public Sub HandleKey(keyChar As Char)
-            Select Case keyChar
-                Case "h"c
-                    owner.MoveCursor(ConsoleKey.LeftArrow)
-                Case "j"c
-                    owner.MoveCursor(ConsoleKey.DownArrow)
-                Case "k"c
-                    owner.MoveCursor(ConsoleKey.UpArrow)
-                Case "l"c
-                    owner.MoveCursor(ConsoleKey.RightArrow)
-                Case "V"c
-                    If owner.mode = EditorMode.VisualLine Then
-                        owner._mode = owner.normalState
-                    End If
-                Case "v"c
-                    If owner.mode = EditorMode.VisualCharacter Then
-                        owner._mode = owner.normalState
-                    End If
-                Case "y"c, "c"c
-                    owner.clipboardHandler.CopySelection()
-            End Select
+        Public Sub HandleKey(key As ConsoleKey, keyChar As Char)
+            If key = ConsoleKey.Escape Then
+                ' 選択を解除してノーマルモードへ戻す
+                owner._mode = owner.normalState
+            Else
+                Select Case keyChar
+                    Case "h"c
+                        owner.MoveCursor(ConsoleKey.LeftArrow)
+                    Case "j"c
+                        owner.MoveCursor(ConsoleKey.DownArrow)
+                    Case "k"c
+                        owner.MoveCursor(ConsoleKey.UpArrow)
+                    Case "l"c
+                        owner.MoveCursor(ConsoleKey.RightArrow)
+                    Case "V"c
+                        If owner.mode = EditorMode.VisualLine Then
+                            owner._mode = owner.normalState
+                        End If
+                    Case "v"c
+                        If owner.mode = EditorMode.VisualCharacter Then
+                            owner._mode = owner.normalState
+                        End If
+                    Case "y"c, "c"c
+                        owner.clipboardHandler.CopySelection()
+                End Select
+            End If
         End Sub
 
         Friend Sub CopyLinesOrText(value1 As Action, value2 As Action)

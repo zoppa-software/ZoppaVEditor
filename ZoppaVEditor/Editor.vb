@@ -119,7 +119,7 @@ Partial Public Class Editor
     Private column As Integer
     Private top As Integer
     Private left As Integer
-    Private ReadOnly helpScreen As New HelpViewStatus()
+    Private ReadOnly helpScreen As HelpViewStatus
     Private showLineNumbers As Boolean
     Private pendingOperator As Char
     Private ReadOnly clipboardHandler As ClipboardOperations
@@ -148,6 +148,7 @@ Partial Public Class Editor
         clipboardHandler = New ClipboardOperations(Me, writeClipboard, readClipboard)
         visualSelection = New VisualSelectionStatus(Me)
         ' history = New EditHistory(Me)
+        helpScreen = New HelpViewStatus(Me)
         editing = New EditOperationsStatus(Me)
         search = New EditorSearchStatus(Me)
         commandInput = New EditorCommandStatus(Me)
@@ -207,70 +208,77 @@ Partial Public Class Editor
         message = ""
         Dim previousOperator = pendingOperator
         pendingOperator = ChrW(0)
-        If mode = EditorMode.Search Then
-            search.HandleKey(key.Key, inputText)
-        ElseIf mode = EditorMode.Command Then
-            commandInput.HandleKey(key.Key, inputText)
-        ElseIf key.Key = ConsoleKey.Escape Then
-            If mode = EditorMode.Insert Then
-                editing.EndInsert()
-            Else
-                _mode = normalState
-            End If
-        ElseIf mode = EditorMode.Help Then
-            helpScreen.HandleKey(key.Key)
-        ElseIf mode = EditorMode.Normal AndAlso key.Key = ConsoleKey.R AndAlso
-               key.Modifiers = ConsoleModifiers.Control Then
-            editing.Redo()
-        ElseIf key.Key >= ConsoleKey.LeftArrow AndAlso key.Key <= ConsoleKey.DownArrow Then
-            MoveCursor(key.Key)
-        ElseIf _mode.IsSelectionActive Then
-            visualSelection.HandleKey(key.KeyChar)
-        ElseIf mode = EditorMode.Insert Then
-            editing.HandleKey(key.Key, inputText)
-        Else
-            Select Case key.KeyChar
-                Case "h"c
-                    MoveCursor(ConsoleKey.LeftArrow)
-                Case "j"c
-                    MoveCursor(ConsoleKey.DownArrow)
-                Case "k"c
-                    MoveCursor(ConsoleKey.UpArrow)
-                Case "l"c
-                    MoveCursor(ConsoleKey.RightArrow)
-                Case "0"c
-                    column = 0
-                Case "$"c
-                    Dim line = GetLine(row)
-                    column = PreviousColumn(line, line.Length)
-                Case "i"c, "a"c, "I"c, "o"c
-                    editing.StartInsert(key.KeyChar)
-                Case "u"c
-                    editing.Undo()
-                Case "V"c, "v"c
-                    visualSelection.Start(linewise:=key.KeyChar = "V"c)
-                Case "x"c
-                    editing.DeleteCharacter()
-                Case "d"c, "y"c, "c"c
-                    If previousOperator = key.KeyChar Then
-                        If key.KeyChar = "d"c Then
-                            editing.DeleteCurrentLine()
-                        Else
-                            clipboardHandler.CopyLines(row, row)
-                        End If
-                    Else
-                        pendingOperator = key.KeyChar
-                    End If
-                Case "n"c, "N"c
-                    search.MoveToMatch(backward:=key.KeyChar = "N"c)
-                Case "p"c, "P"c
-                    clipboardHandler.PasteFromClipboard(afterCursor:=key.KeyChar = "p"c)
-                Case ":"c
-                    commandInput.StartInput()
-                Case "/"c
-                    search.StartInput()
-            End Select
-        End If
+        Select Case True
+            Case mode = EditorMode.Search
+                search.HandleKey(key.Key, inputText)
+
+            Case mode = EditorMode.Command
+                commandInput.HandleKey(key.Key, inputText)
+
+            Case mode = EditorMode.Help
+                helpScreen.HandleKey(key.Key)
+
+            Case mode = EditorMode.Normal AndAlso key.Key = ConsoleKey.R AndAlso
+                 key.Modifiers = ConsoleModifiers.Control
+                editing.Redo()
+
+            Case key.Key >= ConsoleKey.LeftArrow AndAlso key.Key <= ConsoleKey.DownArrow
+                MoveCursor(key.Key)
+
+            Case _mode.IsSelectionActive
+                visualSelection.HandleKey(key.Key, key.KeyChar)
+
+            Case mode = EditorMode.Insert
+                editing.HandleKey(key.Key, inputText)
+
+            Case Else
+                If key.Key = ConsoleKey.Escape Then
+                    ' 選択を解除してノーマルモードへ戻す
+                    _mode = normalState
+                Else
+                    Select Case key.KeyChar
+                        Case "h"c
+                            MoveCursor(ConsoleKey.LeftArrow)
+                        Case "j"c
+                            MoveCursor(ConsoleKey.DownArrow)
+                        Case "k"c
+                            MoveCursor(ConsoleKey.UpArrow)
+                        Case "l"c
+                            MoveCursor(ConsoleKey.RightArrow)
+                        Case "0"c
+                            column = 0
+                        Case "$"c
+                            Dim line = GetLine(row)
+                            column = PreviousColumn(line, line.Length)
+                        Case "i"c, "a"c, "I"c, "o"c
+                            editing.StartInsert(key.KeyChar)
+                        Case "u"c
+                            editing.Undo()
+                        Case "V"c, "v"c
+                            visualSelection.Start(linewise:=key.KeyChar = "V"c)
+                        Case "x"c
+                            editing.DeleteCharacter()
+                        Case "d"c, "y"c, "c"c
+                            If previousOperator = key.KeyChar Then
+                                If key.KeyChar = "d"c Then
+                                    editing.DeleteCurrentLine()
+                                Else
+                                    clipboardHandler.CopyLines(row, row)
+                                End If
+                            Else
+                                pendingOperator = key.KeyChar
+                            End If
+                        Case "n"c, "N"c
+                            search.MoveToMatch(backward:=key.KeyChar = "N"c)
+                        Case "p"c, "P"c
+                            clipboardHandler.PasteFromClipboard(afterCursor:=key.KeyChar = "p"c)
+                        Case ":"c
+                            commandInput.StartInput()
+                        Case "/"c
+                            search.StartInput()
+                    End Select
+                End If
+        End Select
 
         ' ノーマルモードと選択中は行末を超えないようにカーソル位置を補正
         If _mode.IsEndOfLine Then
