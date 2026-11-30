@@ -47,7 +47,7 @@ vi の基本であるモード切り替えとキー操作を、Windows 上で使
 | コマンド | `:set number`、`:set nonumber` | 黄色の行番号を表示／非表示にする。短縮形は `:set nu`、`:set nonu` |
 | ヘルプ | 矢印キー、`Esc` | スクロール、またはノーマルモードに戻る |
 
-コマンドは `Enter` で実行する。ファイル名を指定して保存すると、以後の保存先にそのファイルを使用する。
+コマンドと検索は `Enter` で確定し、`Backspace` で末尾のコードポイントを削除する。UTF-8 に変換できない入力はプロンプトへ追加しない。ファイル名を指定して保存すると、以後の保存先にそのファイルを使用する。
 
 ## 4. 設計
 
@@ -56,8 +56,9 @@ vi の基本であるモード切り替えとキー操作を、Windows 上で使
 | [ZoppaVEditor.slnx](ZoppaVEditor.slnx) | アプリ本体とテストプロジェクトをまとめる |
 | [ZoppaVEditor.vbproj](ZoppaVEditor/ZoppaVEditor.vbproj) | .NET Framework 4.8（`net48`）のコンソールアプリ。アセンブリ名は `zv`、ルート名前空間は `ZoppaVEditor` |
 | [Program.vb](ZoppaVEditor/Program.vb) | 起動引数を処理し、Windows コンソールの設定、キー入力、画面への出力を担当する |
-| [Editor.vb](ZoppaVEditor/Editor.vb) | モード、編集バッファ、カーソル、表示範囲、選択、検索結果、編集履歴、クリップボード操作、保存先を管理する |
-| [EditorHelper.vb](ZoppaVEditor/EditorHelper.vb) | デコード失敗時の置換文字 `DecodeReplacement` を定義し、Windows シェルを使って ZoppaVEditor の昇格起動を行う |
+| [Editor.vb](ZoppaVEditor/Editor.vb) | キー操作の振り分け、編集バッファ、カーソル、編集画面の描画、ファイル入出力を担当する。インナークラス `ClipboardOperations` がコピーと貼り付けを担当する |
+| [EditorHelper_partial.vb](ZoppaVEditor/EditorHelper_partial.vb) | `Editor` の部分クラス。モードの列挙型、モード共通のインターフェース、モードごとのインナークラスを定義する |
+| [EditorHelper.vb](ZoppaVEditor/EditorHelper.vb) | UTF-8 の文字境界、バイト範囲の操作、表示幅やクリッピング、ファイル読み込み、管理者権限での再起動に使う共通処理を提供する |
 | [UiText.vb](ZoppaVEditor/UiText.vb) | `ResourceManager` で UI カルチャに対応する表示文言を取得する |
 | [UiStrings.resx](ZoppaVEditor/UiStrings.resx)、[UiStrings.ja.resx](ZoppaVEditor/UiStrings.ja.resx) | 使用方法、操作一覧、モード名、処理状況、アプリのエラーメッセージを英語と日本語で保持する |
 | [ZoppaVEditor.Test.vbproj](ZoppaVEditor.Tests/ZoppaVEditor.Test.vbproj) | `net48` の xUnit テストプロジェクト。`ZoppaVEditor.Test.dll` を生成し、アプリ本体をプロジェクト参照する |
@@ -71,7 +72,7 @@ vi の基本であるモード切り替えとキー操作を、Windows 上で使
 
 本文、ステータス行、ヘルプは行頭から上書きし、描画した内容の直後で `ESC[K` を送って右側に残った文字を消す。これにより再描画中に行全体がいったん空になるのを避ける。
 
-ノーマルモードのステータス行には、カーソルの現在行、総行数、本文の先頭からの表示列を表示する。行・列は 1 始まりで、列は行番号欄や横スクロールに影響されない。日本語の表示例は `2/3 行 3 列`。挿入・選択モードではモード名、編集履歴モードでは操作キーを表示する。コマンド・検索の入力中は入力内容を、操作結果やエラーがある場合はそのメッセージを表示する。
+ノーマルモードのステータス行には、カーソルの現在行、総行数、本文の先頭からの表示列を表示する。行・列は 1 始まりで、列は行番号欄や横スクロールに影響されない。日本語の表示例は `2/3 行 3 列`。挿入・選択モードではモード名を表示する。コマンド・検索の入力中は入力内容を、操作結果やエラーがある場合はそのメッセージを表示する。
 
 ### 起動・入力・描画の流れ
 
@@ -93,25 +94,36 @@ flowchart TD
 
 `EditorMode` は `Normal`、`Insert`、`Command`、`Search`、`Help`、`VisualLine`、`VisualCharacter` の 7 種類。`Esc` はノーマルモードへ戻る。挿入モードから戻る際は、カーソルを同じ行の直前のコードポイントへ移し、入力の履歴単位を閉じる。
 
+`Editor` は現在のモードを `IEditorStatus` として保持する。各実装はモードの種類、入力プロンプト、行末のカーソル補正、選択状態、描画方法、ステータス行のラベルを定義する。
+
+| インナークラス | 責務 |
+| --- | --- |
+| `EditorNormalStatus` | 通常モードの描画とカーソル位置の表示 |
+| `EditOperationsStatus` | 挿入、削除、行分割・行結合、編集履歴と保存済みリビジョンの管理 |
+| `VisualSelectionStatus` | 行・文字選択の起点、範囲、選択中のキー操作 |
+| `EditorCommandStatus` | コマンド入力の編集、解析、実行 |
+| `EditorSearchStatus` | 検索入力の編集、検索語の確定、一致位置のキャッシュと移動 |
+| `HelpViewStatus` | ヘルプ画面の描画と縦横スクロール |
+
 ### 4.1 データ構造
 
-編集セッションの状態は `Editor` のフィールドに保持する。
+編集セッションの状態は `Editor` と各インナークラスのフィールドに保持する。
 
 | フィールド | 型 | 保持する内容 |
 | --- | --- | --- |
 | `lines` | `List(Of Byte())` | 編集バッファ。１要素が１行分の UTF-8 バイト配列で、行区切りとファイル先頭の BOM は別に扱う。 |
-| `row`、`column` | `Integer` | カーソルの行インデックスと、その行内の UTF-16 オフセット。どちらも 0 始まり。 |
+| `row`、`column` | `Integer` | カーソルの行インデックスと、その行内の UTF-8 バイトオフセット。どちらも 0 始まり。 |
 | `top`、`left` | `Integer` | 表示領域の先頭行と、行頭から数えた横スクロール量。横方向は端末の表示セル数で数える。 |
-| `mode` | `EditorMode` | `Normal`、`Insert`、`Command`、`Search`、`Help`、`VisualLine`、`VisualCharacter` のいずれか。初期値は `Normal`。 |
-| `selectionAnchorRow`、`selectionAnchorColumn` | `Integer` | 選択を開始した行のインデックスと、文字選択を開始した位置の UTF-16 オフセット。いずれも 0 始まり。 |
+| `_mode` | `IEditorStatus` | 現在のモードの実装。起動時は `EditorNormalStatus`。 |
+| `anchorRow`、`anchorColumn` | `Integer` | `VisualSelectionStatus` が保持する選択起点。行インデックスと UTF-8 バイトオフセットは 0 始まり。 |
 | `pendingOperator` | `Char` | `dd`、`yy`、`cc` の１打目。次のキーを処理するときに消費する。 |
-| `helpTop`、`helpLeft` | `Integer` | ヘルプ画面の先頭行と横スクロール量（表示セル数）。 |
+| `HelpViewStatus.top`、`HelpViewStatus.left` | `Integer` | ヘルプ画面の先頭行と横スクロール量（表示セル数）。 |
 | `showLineNumbers` | `Boolean` | 編集画面に行番号を表示するかを示す。起動直後は非表示。 |
-| `command`、`message` | `String` | 入力中のコマンドまたは検索ワード（先頭の `:` や `/` を除く）と、最下行に表示する操作結果やエラー。 |
-| `searchTerm`、`searchMatches` | `String`、`Dictionary(Of Integer, List(Of Integer))` | 確定した検索語と、行インデックスごとの一致開始位置（UTF-16 オフセット）。 |
+| `command`、`input`、`message` | `String` | 入力中のコマンド、入力中の検索語、最下行に表示する操作結果やエラー。コマンド・検索の入力欄はそれぞれのモードが保持する。 |
+| `searchTerm`、`needle`、`searchMatches` | `String`、`Byte()`、`Dictionary(Of Integer, List(Of Integer))` | 確定した検索語、その UTF-8 バイト列、行インデックスごとの一致開始位置（UTF-8 バイトオフセット）。 |
 | `filePath` | `String` | 現在の保存先。ファイル名を指定せずに起動した場合は `Nothing`。保存に成功すると更新する。 |
 | `bufferEncoding` | `UTF8Encoding` | 内部バッファの変換に使う厳密な UTF-8。 |
-| `fileEncoding`、`preamble`、`newline` | `Encoding`、`Byte()`、`String` | 選択したファイルのエンコード、読み込み時に検出した BOM、保存時の改行文字列。 |
+| `fileEncoding`、`preamble`、`newline` | `Encoding`、`Byte()`、`Byte()` | 選択したファイルのエンコード、読み込み時に検出した BOM、保存用の改行バイト列。 |
 | `undoHistory`、`redoHistory` | `Stack(Of EditState)` | 取り消し／やり直し用の行リスト、カーソル位置、リビジョンを保持する。 |
 | `revision`、`savedRevision` | `Long` | 現在と最後に保存した編集状態を識別する。値が異なる場合は未保存扱いとなる。 |
 | `nextRevision`、`insertGroupOpen` | `Long`、`Boolean` | 編集状態の採番と、挿入モードの編集単位が継続中かを管理する。 |
@@ -121,9 +133,9 @@ flowchart TD
 
 `dd`、`yy`、`cc` は、同じキーを２回続けて押したときに実行する。ほかのキーを押すと、１打目の待機を解除してそのキーを処理する。`dd` の実行後は移動先の行頭にカーソルを置く。
 
-編集と描画に必要な行を一時的に文字列へデコードする。文字の挿入・削除、行分割、行結合の結果は UTF-8 にエンコードしてバッファへ戻す。
+`GetLine` は行の UTF-8 バイト配列を返す。挿入・削除、行分割・行結合、検索はバイト列で処理する。行を文字列へデコードするのは描画時で、クリップボードへのコピーでは選択内容をまとめてから文字列に変換する。
 
-カーソルの移動・削除ではサロゲートペアを１コードポイントとして扱う。描画時は行頭から `column` までの表示幅を求め、横スクロール量 `left` を引いて画面上のカーソル列に変換する。例えば `あA` の `A` は UTF-16 オフセット 1、行頭からの表示幅は 2 セルとなる。
+左右移動と削除は UTF-8 の継続バイトを使ってコードポイントの境界を求める。上下移動では元の列を UTF-16 コード単位数に換算し、移動先でコードポイント境界に合わせる。描画時は `column` を UTF-16 オフセットへ換算して行頭からの表示幅を求め、横スクロール量 `left` を引いて画面上のカーソル列に変換する。例えば `あA` の `A` は UTF-8 バイトオフセット 3、行頭からの表示幅は 2 セルとなる。
 
 次の図は、`あA` と末尾改行を含むバッファで、カーソルが `A` にある場合を示す。
 
@@ -133,13 +145,13 @@ flowchart TD
     first["lines(0) · E3 81 82 41"]
     empty["lines(1) · 空のバイト配列"]
     decoded["文字列に変換 · あA"]
-    cursor["カーソル · row = 0、column = 1"]
+    cursor["カーソル · row = 0、column = 3"]
     screen["行頭から 2 セル先 · A の位置"]
 
     buffer --> first
     buffer --> empty
     first --> decoded
-    cursor -->|"1 行目の UTF-16 オフセット 1"| decoded
+    cursor -->|"UTF-8 バイト位置 3 を UTF-16 オフセット 1 に換算"| decoded
     decoded --> screen
 ```
 
@@ -150,7 +162,7 @@ flowchart TD
 | フィールド | 型 | 保持する内容 |
 | --- | --- | --- |
 | `Lines` | `List(Of Byte())` | 履歴に記録した時点の本文。行リストを浅くコピーし、各行の UTF-8 バイト配列を共有する。変更した行は新しい配列に置き換えるため、履歴内の本文を保持できる。 |
-| `Row`、`Column` | `Integer` | 復元するカーソル位置。行インデックスと行内の UTF-16 オフセットで、いずれも 0 始まり。 |
+| `Row`、`Column` | `Integer` | 復元するカーソル位置。行インデックスと行内の UTF-8 バイトオフセットで、いずれも 0 始まり。 |
 | `Revision` | `Long` | 復元する編集状態の番号。現在の `revision` と `savedRevision` を比較して未保存かどうかを判定する。 |
 
 1. 新しい編集単位の開始時に、変更前の状態を `undoHistory` へ積む。`redoHistory` を空にし、`nextRevision` から新しいリビジョンを割り当てる。
@@ -178,9 +190,9 @@ flowchart TD
 
 起動時の `--encoding` と `:e ++enc=` は、`utf-8`、`shift_jis`、`932` などのエンコード名またはコードページ番号を受け付ける。省略時は .NET Framework の `Encoding.Default`（Windows のシステム既定のコードページ）を使う。選択したエンコードの BOM がファイル先頭にあれば、保存時も維持する。改行は保存時に LF または CRLF へ統一し、CRLF を含むファイル、新規ファイル、改行のないファイルには CRLF を選ぶ。
 
-読み込み時に選択したエンコードでデコードできないバイト列は `□` に置き換えて、残りの内容を読み込む。`□` は編集バッファに入るため、保存すると元の不正なバイト列の代わりに `□` が書き込まれる。
+読み込み時に選択したエンコードでデコードできないバイト列は、Unicode 置換文字 `�`（U+FFFD）に置き換えて、残りの内容を読み込む。置換文字は編集バッファに入る。
 
-保存先を指定した場合も、読み込み時に選択したエンコードで保存する。`□` を含め、選択したエンコードで表現できない文字がある場合は、保存先を開く前にエラーにする。
+保存先を指定した場合も、読み込み時に選択したエンコードで保存する。UTF-8 の行を改行バイト列で連結し、`Encoding.Convert` で保存先のエンコードへ変換する。置換文字を含め、選択したエンコードで表現できない文字がある場合は、保存先を開く前にエラーにする。
 
 保存エラーは最下行に表示し、編集内容を保持する。`:wq` は保存に失敗すると終了しない。起動時にファイルを読み込めない場合や端末を初期化できない場合は、標準エラー出力に理由を表示して終了する。
 
@@ -240,6 +252,8 @@ NUL             = %x0000
 
 取り消した後に新しく編集すると、やり直し履歴を破棄する。保存時は現在のリビジョンを記録し、その状態に戻ると未保存の印を解除する。ファイルを開き直すと履歴を初期化する。
 
+挿入時は、キー操作で受け取った入力全体を UTF-8 に変換してから編集単位に分ける。変換できない入力には `EncoderFallbackException` が発生し、本文と編集履歴を保持する。
+
 ### 4.9 行選択と文字選択
 
 行選択モードでは、選択を開始した行と現在のカーソル行の間を、両端を含めて選択する。選択行の本文欄は空行や行末の余白も含めて反転表示する。行番号欄には通常の配色を使い、選択行では検索結果の配色より選択範囲の表示を優先する。
@@ -277,9 +291,9 @@ dotnet test .\ZoppaVEditor.Tests\ZoppaVEditor.Test.vbproj -c Release
 
 Release のアプリは `ZoppaVEditor/bin/Release/net48/` に出力する。配布時は `zv.exe`、`zv.exe.config`、`ja/zv.resources.dll` の相対配置を維持する。`ja` ディレクトリは日本語表示に必要となる。
 
-テストは [EditorTests.vb](ZoppaVEditor.Tests/EditorTests.vb) にあり、xUnit で実行する。以下はテストソースで確認できる主な検証項目。今回の設計書更新ではビルド、テスト、カバレッジ計測は未実施。
+テストは [EditorTests.vb](ZoppaVEditor.Tests/EditorTests.vb) にあり、xUnit で実行する。以下は主な検証項目。
 
-- 別スレッドでのファイル読み込みと、不正な UTF-8 の `□` への置換。
+- 別スレッドでのファイル読み込みと、不正な UTF-8 の Unicode 置換文字（U+FFFD）への置換。
 - Shift_JIS とシステム既定エンコードでの読み込みと保存、変換できない文字がある場合の保存先の保護。
 - 日本語と絵文字を含む UTF-8 の保存と文字編集、BOM と LF の保持、混在する改行の統一と単独 CR の保持。
 - 未保存時の `:q` と `:admin` の保護動作、`:q!` による変更の破棄。
@@ -287,6 +301,7 @@ Release のアプリは `ZoppaVEditor/bin/Release/net48/` に出力する。配�
 - 行番号表示の切り替え、短縮コマンド、縦スクロール時の行番号とカーソル位置、末尾より下の `~` の色指定。
 - 日本語を含む文字列の検索、前後の一致への移動と回り込み、淡い緑の強調とカーソル位置の配色、編集後の一致位置の更新、不一致時と取り消し時のカーソル位置。
 - 空白・改行単位の取り消しとやり直し、保存済み状態の判定、新規編集後のやり直し履歴の破棄。
+- 不正な入力が混じった挿入操作での本文とリドゥ履歴の保持、およびコマンド・検索での入力拒否と Backspace の動作。
 - 行・文字選択範囲の変更と解除、空白・改行・空行の強調表示。
 - １行・選択範囲のコピー内容と、クリップボード書き込み失敗時の選択維持。
 - カーソル直前・直後への貼り付け、複数行の改行処理、一括取り消し、空のクリップボードの扱い。

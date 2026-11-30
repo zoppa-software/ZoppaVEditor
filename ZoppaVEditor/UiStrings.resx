@@ -118,7 +118,8 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="Usage" xml:space="preserve">
-    <value>Usage: zv.exe [--encoding ENCODING] [file]</value>
+    <value>Usage: zv.exe [--encoding ENCODING] [file]
+       zv.exe --help or zv.exe -h</value>
   </data>
   <data name="InteractiveTerminalRequired" xml:space="preserve">
     <value>Run ZVI in an interactive Windows terminal.</value>
@@ -180,6 +181,7 @@ Selection
   Esc / same select key  Clear the selection
 Search
   /text                  Press Enter to search forward (case-sensitive)
+  Backspace              Delete the last character of the search input
   n / Shift+N            Go to the next / previous match, wrapping at file ends
                          Matches are light green; the cursor's match is white on green
   Esc                    Cancel search input
@@ -190,16 +192,19 @@ Insert mode
   Arrow keys             Move the cursor
   Esc                    Return to Normal mode
 Commands (press : to enter a command, then Enter to run it)
+  Backspace              Delete the last character of the command input
   :NUMBER                Go to the start of the specified line
   :0 / :$                Go to the start or end of the file
   Esc                    Cancel command input
   :e file                Open a file using the system encoding
+                         Save any unsaved changes before opening another file
   :e ++enc=utf-8 file     Open a file with a specified encoding
   :w [file]              Save using the encoding selected on open
+                         A supplied filename becomes the destination for future saves
   :wq [file]             Save and quit
   :q                     Quit if there are no unsaved changes
   :q!                    Discard changes and quit
-  :help                  Open this help
+  :help                  Open help. Use arrow keys to scroll and Esc to close
   :admin                 Restart as administrator after saving changes
   :set number            Show yellow line numbers (alias: :set nu)
   :set nonumber          Hide line numbers (alias: :set nonu)</value>
