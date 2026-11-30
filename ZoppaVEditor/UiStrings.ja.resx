@@ -1,77 +1,259 @@
 <?xml version="1.0" encoding="utf-8"?>
 <root>
-  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
-  <resheader name="version"><value>2.0</value></resheader>
-  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
-  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
-  <data name="Usage" xml:space="preserve"><value>使い方 zv.exe [--encoding エンコード] [ファイル名]</value></data>
-  <data name="InteractiveTerminalRequired" xml:space="preserve"><value>Windowsの対話型ターミナルで ZVI を実行してください。</value></data>
-  <data name="TerminalModeFailed" xml:space="preserve"><value>端末の表示モードを有効にできませんでした。</value></data>
-  <data name="Loading" xml:space="preserve"><value>読み込み中...</value></data>
-  <data name="FilenameRequired" xml:space="preserve"><value>:w ファイル名 で保存先を指定してください。</value></data>
-  <data name="Saved" xml:space="preserve"><value>{0} に保存しました。</value></data>
-  <data name="UnexpectedArgument" xml:space="preserve"><value>余分な引数があります。</value></data>
-  <data name="UnsavedChanges" xml:space="preserve"><value>未保存の変更があります。:w または :q! を実行してください。</value></data>
-  <data name="UnknownCommand" xml:space="preserve"><value>不明なコマンド：{0}</value></data>
-  <data name="CursorPosition" xml:space="preserve"><value>{0}/{1} 行 {2} 列</value></data>
-  <data name="InsertMode" xml:space="preserve"><value>挿入</value></data>
-  <data name="NoFilename" xml:space="preserve"><value>[ファイル名なし]</value></data>
-  <data name="ModifiedMarker" xml:space="preserve"><value> [+]</value></data>
-  <data name="StatusLine" xml:space="preserve"><value>{0}  {1}{2}</value></data>
-  <data name="HelpContent" xml:space="preserve"><value>ZVI キー操作一覧
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Usage" xml:space="preserve">
+    <value>使い方 zv.exe [--encoding エンコード] [ファイル名]</value>
+  </data>
+  <data name="InteractiveTerminalRequired" xml:space="preserve">
+    <value>Windowsの対話型ターミナルで ZVI を実行してください。</value>
+  </data>
+  <data name="TerminalModeFailed" xml:space="preserve">
+    <value>端末の表示モードを有効にできませんでした。</value>
+  </data>
+  <data name="Loading" xml:space="preserve">
+    <value>読み込み中...</value>
+  </data>
+  <data name="FilenameRequired" xml:space="preserve">
+    <value>:w ファイル名 で保存先を指定してください。</value>
+  </data>
+  <data name="Saved" xml:space="preserve">
+    <value>{0} に保存しました。</value>
+  </data>
+  <data name="UnexpectedArgument" xml:space="preserve">
+    <value>余分な引数があります。</value>
+  </data>
+  <data name="UnsavedChanges" xml:space="preserve">
+    <value>未保存の変更があります。:w または :q! を実行してください。</value>
+  </data>
+  <data name="UnknownCommand" xml:space="preserve">
+    <value>不明なコマンド：{0}</value>
+  </data>
+  <data name="CursorPosition" xml:space="preserve">
+    <value>{0}/{1} 行 {2} 列</value>
+  </data>
+  <data name="InsertMode" xml:space="preserve">
+    <value>挿入</value>
+  </data>
+  <data name="NoFilename" xml:space="preserve">
+    <value>[ファイル名なし]</value>
+  </data>
+  <data name="ModifiedMarker" xml:space="preserve">
+    <value> [+]</value>
+  </data>
+  <data name="StatusLine" xml:space="preserve">
+    <value>{0}  {1}{2}</value>
+  </data>
+  <data name="HelpContent" xml:space="preserve">
+    <value>ZV キー操作一覧
 ノーマルモード
   h j k l / 矢印キー   カーソルを移動
   0 / $                行頭・行末に移動
   i / a                カーソル位置・直後から入力
   u / Ctrl+R           取り消し / やり直し
+                       挿入操作は空白文字と改行で区切って記録
   o                    現在行の下に空行を作って挿入モードに入る
   Shift+I              行頭から入力
-  Shift+V              行単位で選択。j/k または矢印キーで範囲を変更
-                       Esc または Shift+V で行選択を解除
-  v                    文字を選択。h/j/k/l または矢印キーで範囲を変更
-                       Esc または v で文字選択を解除
   x                    カーソル位置の文字を削除
   dd                   現在行を削除
   yy / cc              現在行をクリップボードへコピー
-  y / c                選択範囲をクリップボードへコピー
   p / Shift+P          カーソルの直後／直前に貼り付け
-  /検索ワード          前方検索（Enter で実行）
-  n / Shift+N           次／前の検索結果へ移動
-                        一致箇所は薄緑、カーソル上の一致文字は緑の背景に白文字
+範囲選択
+  v / Shift+V          文字単位／行単位の選択を開始
+  h j k l / 矢印キー   カーソルを移動して選択範囲を変更
+  y / c                選択範囲をクリップボードへコピー
+  Esc / 同じ選択キー   選択を解除
+検索
+  /検索語              Enter で前方検索。大文字と小文字を区別
+  n / Shift+N          次／前の一致へ移動。ファイルの端で折り返す
+                       一致箇所は薄緑、カーソル位置の一致文字は緑地に白
+  Esc                  検索語の入力を取り消す
 挿入モード
   Enter                行を分割
-  Backspace / Delete   カーソルの直前／位置の文字を削除。行の境界では行を結合
+  Backspace / Delete   カーソルの直前／位置の文字を削除
+                       行頭で Backspace、行末で Delete を押すと行を結合
   矢印キー             カーソルを移動
   Esc                  ノーマルモードに戻る
-コマンド（Enter で実行）
+コマンド（: で入力開始、Enter で実行）
   :行番号              指定した行の先頭へ移動
   :0 / :$              ファイルの先頭・末尾へ移動
-                       u 取り消し / Ctrl+R やり直し / Esc 閉じる
-                       挿入モードの履歴は空白と改行で区切る
-  :e [++enc=エンコード] ファイル名  読み込み（既定はシステムのエンコード）
-  :w [ファイル名]      読み込み時のエンコードで保存
+  Esc                  コマンド入力を取り消す
+  :e ファイル名        システム既定の文字コードでファイルを開く
+  :e ++enc=utf-8 ファイル名
+                       文字コードを指定してファイルを開く
+  :w [ファイル名]      ファイルを開いたときの文字コードで保存
   :wq [ファイル名]     保存して終了
   :q                   未保存の変更がなければ終了
   :q!                  変更を破棄して終了
   :help                このヘルプを開く
-  :admin               管理者権限で再起動
+  :admin               保存後に管理者権限で再起動
   :set number          黄色の行番号を表示（別名 :set nu）
-  :set nonumber        行番号を非表示（別名 :set nonu）</value></data>
-  <data name="HelpFooter" xml:space="preserve"><value>Esc 閉じる   矢印キー スクロール</value></data>
-  <data name="AdminUnsavedChanges" xml:space="preserve"><value>:w で保存してから :admin を実行してください。</value></data>
-  <data name="AdminAlreadyElevated" xml:space="preserve"><value>ZVI はすでに管理者権限で実行されています。</value></data>
-  <data name="AdminRestartCancelled" xml:space="preserve"><value>管理者権限での再起動をキャンセルしました。</value></data>
-  <data name="AdminRestartFailed" xml:space="preserve"><value>管理者権限で再起動できませんでした。</value></data>
-  <data name="OpenUnsavedChanges" xml:space="preserve"><value>:w で保存してから別のファイルを開いてください。</value></data>
-  <data name="SearchNotFound" xml:space="preserve"><value>見つかりませんでした：{0}</value></data>
-  <data name="LineNumberOutOfRange" xml:space="preserve"><value>行番号は 1 から {0} の範囲で指定してください。</value></data>
-  <data name="NothingToUndo" xml:space="preserve"><value>取り消せる編集がありません。</value></data>
-  <data name="NothingToRedo" xml:space="preserve"><value>やり直せる編集がありません。</value></data>
-  <data name="VisualLineMode" xml:space="preserve"><value>行選択</value></data>
-  <data name="VisualCharacterMode" xml:space="preserve"><value>文字選択</value></data>
-  <data name="Copied" xml:space="preserve"><value>クリップボードにコピーしました。</value></data>
-  <data name="NothingToCopy" xml:space="preserve"><value>コピーする文字がありません。</value></data>
-  <data name="ClipboardCopyFailed" xml:space="preserve"><value>クリップボードにコピーできませんでした。</value></data>
-  <data name="NothingToPaste" xml:space="preserve"><value>貼り付ける文字がありません。</value></data>
-  <data name="ClipboardPasteFailed" xml:space="preserve"><value>クリップボードから貼り付けできませんでした。</value></data>
+  :set nonumber        行番号を非表示（別名 :set nonu）</value>
+  </data>
+  <data name="HelpFooter" xml:space="preserve">
+    <value>Esc 閉じる   矢印キー スクロール</value>
+  </data>
+  <data name="AdminUnsavedChanges" xml:space="preserve">
+    <value>:w で保存してから :admin を実行してください。</value>
+  </data>
+  <data name="AdminAlreadyElevated" xml:space="preserve">
+    <value>ZVI はすでに管理者権限で実行されています。</value>
+  </data>
+  <data name="AdminRestartCancelled" xml:space="preserve">
+    <value>管理者権限での再起動をキャンセルしました。</value>
+  </data>
+  <data name="AdminRestartFailed" xml:space="preserve">
+    <value>管理者権限で再起動できませんでした。</value>
+  </data>
+  <data name="OpenUnsavedChanges" xml:space="preserve">
+    <value>:w で保存してから別のファイルを開いてください。</value>
+  </data>
+  <data name="SearchNotFound" xml:space="preserve">
+    <value>見つかりませんでした：{0}</value>
+  </data>
+  <data name="LineNumberOutOfRange" xml:space="preserve">
+    <value>行番号は 1 から {0} の範囲で指定してください。</value>
+  </data>
+  <data name="NothingToUndo" xml:space="preserve">
+    <value>取り消せる編集がありません。</value>
+  </data>
+  <data name="NothingToRedo" xml:space="preserve">
+    <value>やり直せる編集がありません。</value>
+  </data>
+  <data name="VisualLineMode" xml:space="preserve">
+    <value>行選択</value>
+  </data>
+  <data name="VisualCharacterMode" xml:space="preserve">
+    <value>文字選択</value>
+  </data>
+  <data name="Copied" xml:space="preserve">
+    <value>クリップボードにコピーしました。</value>
+  </data>
+  <data name="NothingToCopy" xml:space="preserve">
+    <value>コピーする文字がありません。</value>
+  </data>
+  <data name="ClipboardCopyFailed" xml:space="preserve">
+    <value>クリップボードにコピーできませんでした。</value>
+  </data>
+  <data name="NothingToPaste" xml:space="preserve">
+    <value>貼り付ける文字がありません。</value>
+  </data>
+  <data name="ClipboardPasteFailed" xml:space="preserve">
+    <value>クリップボードから貼り付けできませんでした。</value>
+  </data>
 </root>

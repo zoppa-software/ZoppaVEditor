@@ -1,77 +1,258 @@
 <?xml version="1.0" encoding="utf-8"?>
 <root>
-  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
-  <resheader name="version"><value>2.0</value></resheader>
-  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
-  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
-  <data name="Usage" xml:space="preserve"><value>Usage: zv.exe [--encoding ENCODING] [file]</value></data>
-  <data name="InteractiveTerminalRequired" xml:space="preserve"><value>Run ZVI in an interactive Windows terminal.</value></data>
-  <data name="TerminalModeFailed" xml:space="preserve"><value>Could not enable terminal display mode.</value></data>
-  <data name="Loading" xml:space="preserve"><value>Loading...</value></data>
-  <data name="FilenameRequired" xml:space="preserve"><value>Enter a filename with :w FILE</value></data>
-  <data name="Saved" xml:space="preserve"><value>Saved {0}</value></data>
-  <data name="UnexpectedArgument" xml:space="preserve"><value>Unexpected argument</value></data>
-  <data name="UnsavedChanges" xml:space="preserve"><value>Unsaved changes. Use :w or :q!</value></data>
-  <data name="UnknownCommand" xml:space="preserve"><value>Unknown command: {0}</value></data>
-  <data name="CursorPosition" xml:space="preserve"><value>Ln {0}/{1}, Col {2}</value></data>
-  <data name="InsertMode" xml:space="preserve"><value>INSERT</value></data>
-  <data name="NoFilename" xml:space="preserve"><value>[No Name]</value></data>
-  <data name="ModifiedMarker" xml:space="preserve"><value> [+]</value></data>
-  <data name="StatusLine" xml:space="preserve"><value>{0}  {1}{2}</value></data>
-  <data name="HelpContent" xml:space="preserve"><value>ZVI keyboard reference
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Usage" xml:space="preserve">
+    <value>Usage: zv.exe [--encoding ENCODING] [file]</value>
+  </data>
+  <data name="InteractiveTerminalRequired" xml:space="preserve">
+    <value>Run ZVI in an interactive Windows terminal.</value>
+  </data>
+  <data name="TerminalModeFailed" xml:space="preserve">
+    <value>Could not enable terminal display mode.</value>
+  </data>
+  <data name="Loading" xml:space="preserve">
+    <value>Loading...</value>
+  </data>
+  <data name="FilenameRequired" xml:space="preserve">
+    <value>Enter a filename with :w FILE</value>
+  </data>
+  <data name="Saved" xml:space="preserve">
+    <value>Saved {0}</value>
+  </data>
+  <data name="UnexpectedArgument" xml:space="preserve">
+    <value>Unexpected argument</value>
+  </data>
+  <data name="UnsavedChanges" xml:space="preserve">
+    <value>Unsaved changes. Use :w or :q!</value>
+  </data>
+  <data name="UnknownCommand" xml:space="preserve">
+    <value>Unknown command: {0}</value>
+  </data>
+  <data name="CursorPosition" xml:space="preserve">
+    <value>Ln {0}/{1}, Col {2}</value>
+  </data>
+  <data name="InsertMode" xml:space="preserve">
+    <value>INSERT</value>
+  </data>
+  <data name="NoFilename" xml:space="preserve">
+    <value>[No Name]</value>
+  </data>
+  <data name="ModifiedMarker" xml:space="preserve">
+    <value> [+]</value>
+  </data>
+  <data name="StatusLine" xml:space="preserve">
+    <value>{0}  {1}{2}</value>
+  </data>
+  <data name="HelpContent" xml:space="preserve">
+    <value>ZV keyboard reference
 Normal mode
   h j k l / Arrow keys   Move the cursor
   0 / $                  Go to the start or end of the line
   i / a                  Insert before or after the cursor
   Shift+I                Insert at the start of the line
   u / Ctrl+R             Undo / redo
+                         Insert edits are grouped by whitespace and line breaks
   o                      Open a new line below and enter insert mode
-  Shift+V                Select whole lines; move with j/k or arrow keys
-                         Esc or Shift+V exits line selection
-  v                      Select characters; move with h/j/k/l or arrow keys
-                         Esc or v exits character selection
   x                      Delete the character at the cursor
   dd                     Delete the current line
   yy / cc                Copy the current line to the clipboard
-  y / c                  Copy the selection to the clipboard
   p / Shift+P            Paste clipboard text after / before the cursor
-  /text                  Search forward (press Enter)
-  n / Shift+N            Next / previous search match
-                         Matches are light green; the cursor's match character is white on green
+Selection
+  v / Shift+V            Start a character / line selection
+  h j k l / Arrow keys   Move the cursor to extend or shrink the selection
+  y / c                  Copy the selection to the clipboard
+  Esc / same select key  Clear the selection
+Search
+  /text                  Press Enter to search forward (case-sensitive)
+  n / Shift+N            Go to the next / previous match, wrapping at file ends
+                         Matches are light green; the cursor's match is white on green
+  Esc                    Cancel search input
 Insert mode
   Enter                  Split the line
-  Backspace / Delete     Delete before / at the cursor; join lines at a boundary
+  Backspace / Delete     Delete before / at the cursor
+                         Backspace at line start or Delete at line end joins lines
   Arrow keys             Move the cursor
   Esc                    Return to Normal mode
-Commands (press Enter to run)
+Commands (press : to enter a command, then Enter to run it)
   :NUMBER                Go to the start of the specified line
   :0 / :$                Go to the start or end of the file
-                         u Undo / Ctrl+R Redo / Esc Close
-                         Insert edits are grouped by whitespace and line breaks
-  :e [++enc=ENCODING] file  Open a file (default: system encoding)
+  Esc                    Cancel command input
+  :e file                Open a file using the system encoding
+  :e ++enc=utf-8 file     Open a file with a specified encoding
   :w [file]              Save using the encoding selected on open
   :wq [file]             Save and quit
   :q                     Quit if there are no unsaved changes
   :q!                    Discard changes and quit
   :help                  Open this help
-  :admin                 Restart as administrator
+  :admin                 Restart as administrator after saving changes
   :set number            Show yellow line numbers (alias: :set nu)
-  :set nonumber          Hide line numbers (alias: :set nonu)</value></data>
-  <data name="HelpFooter" xml:space="preserve"><value>Esc Close   Arrow keys Scroll</value></data>
-  <data name="AdminUnsavedChanges" xml:space="preserve"><value>Save changes with :w before running :admin.</value></data>
-  <data name="AdminAlreadyElevated" xml:space="preserve"><value>ZVI is already running as administrator.</value></data>
-  <data name="AdminRestartCancelled" xml:space="preserve"><value>Administrator restart cancelled.</value></data>
-  <data name="AdminRestartFailed" xml:space="preserve"><value>Could not restart as administrator.</value></data>
-  <data name="OpenUnsavedChanges" xml:space="preserve"><value>Save changes with :w before opening another file.</value></data>
-  <data name="SearchNotFound" xml:space="preserve"><value>Search text not found: {0}</value></data>
-  <data name="LineNumberOutOfRange" xml:space="preserve"><value>Enter a line number from 1 to {0}.</value></data>
-  <data name="NothingToUndo" xml:space="preserve"><value>Nothing to undo.</value></data>
-  <data name="NothingToRedo" xml:space="preserve"><value>Nothing to redo.</value></data>
-  <data name="VisualLineMode" xml:space="preserve"><value>VISUAL LINE</value></data>
-  <data name="VisualCharacterMode" xml:space="preserve"><value>VISUAL</value></data>
-  <data name="Copied" xml:space="preserve"><value>Copied to the clipboard.</value></data>
-  <data name="NothingToCopy" xml:space="preserve"><value>No text to copy.</value></data>
-  <data name="ClipboardCopyFailed" xml:space="preserve"><value>Could not copy to the clipboard.</value></data>
-  <data name="NothingToPaste" xml:space="preserve"><value>No clipboard text to paste.</value></data>
-  <data name="ClipboardPasteFailed" xml:space="preserve"><value>Could not paste from the clipboard.</value></data>
+  :set nonumber          Hide line numbers (alias: :set nonu)</value>
+  </data>
+  <data name="HelpFooter" xml:space="preserve">
+    <value>Esc Close   Arrow keys Scroll</value>
+  </data>
+  <data name="AdminUnsavedChanges" xml:space="preserve">
+    <value>Save changes with :w before running :admin.</value>
+  </data>
+  <data name="AdminAlreadyElevated" xml:space="preserve">
+    <value>ZVI is already running as administrator.</value>
+  </data>
+  <data name="AdminRestartCancelled" xml:space="preserve">
+    <value>Administrator restart cancelled.</value>
+  </data>
+  <data name="AdminRestartFailed" xml:space="preserve">
+    <value>Could not restart as administrator.</value>
+  </data>
+  <data name="OpenUnsavedChanges" xml:space="preserve">
+    <value>Save changes with :w before opening another file.</value>
+  </data>
+  <data name="SearchNotFound" xml:space="preserve">
+    <value>Search text not found: {0}</value>
+  </data>
+  <data name="LineNumberOutOfRange" xml:space="preserve">
+    <value>Enter a line number from 1 to {0}.</value>
+  </data>
+  <data name="NothingToUndo" xml:space="preserve">
+    <value>Nothing to undo.</value>
+  </data>
+  <data name="NothingToRedo" xml:space="preserve">
+    <value>Nothing to redo.</value>
+  </data>
+  <data name="VisualLineMode" xml:space="preserve">
+    <value>VISUAL LINE</value>
+  </data>
+  <data name="VisualCharacterMode" xml:space="preserve">
+    <value>VISUAL</value>
+  </data>
+  <data name="Copied" xml:space="preserve">
+    <value>Copied to the clipboard.</value>
+  </data>
+  <data name="NothingToCopy" xml:space="preserve">
+    <value>No text to copy.</value>
+  </data>
+  <data name="ClipboardCopyFailed" xml:space="preserve">
+    <value>Could not copy to the clipboard.</value>
+  </data>
+  <data name="NothingToPaste" xml:space="preserve">
+    <value>No clipboard text to paste.</value>
+  </data>
+  <data name="ClipboardPasteFailed" xml:space="preserve">
+    <value>Could not paste from the clipboard.</value>
+  </data>
 </root>

@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>zv</AssemblyName>
+    <RootNamespace>ZoppaVEditor</RootNamespace>
+    <TargetFramework>net48</TargetFramework>
+    <OptionStrict>On</OptionStrict>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="mscorlib" />
+    <Reference Include="System.Windows.Forms" />
+    <InternalsVisibleTo Include="ZoppaVEditor.Test" />
+  </ItemGroup>
+</Project>
